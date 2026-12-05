@@ -1,31 +1,33 @@
-  <!DOCTYPE html>
-  <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bryllce Lansky Bon – Portfolio</title>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-        <div class="curtain" aria-hidden="true"><span>Bryllce Lansky Bon</span></div>
-        <header class="top">
-      <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="btn small" href="#contact">Hire me</a>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="hero-text">
-          <h1>Hi, I’m Bryllce Lansky</h1>
-          <p>IT graduate with hands-on IT support experience and a talent for turning messy data into clear answers. Open to any IT role.</p>
-                          <div class="buttons">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bryllce Lansky Bon – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="curtain" aria-hidden="true"><span>Bryllce Lansky Bon</span></div>
+
+  <header class="top">
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small" href="#contact">Hire me</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Hi, I’m Bryllce Lansky</h1>
+        <p>IT graduate with hands-on IT support experience and a talent for turning messy data into clear answers. Open to any IT role.</p>
+        <div class="buttons">
           <a class="btn primary" href="#projects">See my projects</a>
           <a class="btn outline" href="resume.pdf" download>Download CV</a>
         </div>
@@ -41,12 +43,13 @@
           </a>
         </div>
       </div>
-        <img class="hero-photo" src="Photo.png" alt="Portrait of Bryllce">
-      </section>
-      <section class="about-band" id="about">
-        <div class="section">
-          <h2>About me</h2>
-            <div class="about-grid">
+      <img class="hero-photo" src="Photo.png" alt="Portrait of Bryllce">
+    </section>
+
+    <section class="about-band" id="about">
+      <div class="section">
+        <h2>About me</h2>
+        <div class="about-grid">
           <div class="about-text">
             <p>I am an Information Technology graduate with a strong interest in technology, data, and problem-solving. I consider myself a curious and analytical individual who enjoys learning new concepts, exploring how systems work, and finding practical solutions to challenges. Through my academic projects and internship experience, I gained exposure to database management, SQL, technical support, network infrastructure, system analysis, and UI/UX design.</p>
             <p>During my internship at ACDelco Philippines, I assisted with internal software projects, cleaned up messy data, set up and maintained network cabling across Metro Manila branches, and kept office printers running for daily operations. For my capstone, I served as the system analyst on a web-based insurance policy management system, where I gathered requirements and produced the ERD, data flow diagrams, and use case diagrams. I enjoy work that combines problem-solving with clear communication, and I’m ready to contribute to an IT team.</p>
@@ -82,55 +85,60 @@
             <p class="folder-hint">Click the folder to see more photos</p>
           </div>
         </div>
-        </div>
-      </section>
-    </main>
-        <div class="gallery" id="gallery" hidden>
-      <div class="gallery-box" role="dialog" aria-modal="true" aria-label="Photo gallery">
-        <button class="gallery-close" id="galleryClose" aria-label="Close gallery">×</button>
-        <h3>My photos</h3>
-        <div class="gallery-grid">
-          <img src="about1.jpg" alt="Photo 1">
-          <img src="about2.jpg" alt="Photo 2">
-          <img src="about3.jpg" alt="Photo 3">
-          <img src="about4.png" alt="Photo 4">
+      </div>
+    </section>
+
+    <section class="projects-band" id="projects">
+      <div class="section">
+        <h2>Projects</h2>
+        <p class="section-sub">Things I designed and built during my studies.</p>
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="project-num">01</span>
+            <p class="project-meta">2025–2026 · STI College Capstone</p>
+            <h3>Web-App Insurance Policy Management System with Notification</h3>
+            <p class="project-desc">A web-based system for managing insurance policies with automated notifications. I served as the system analyst: I gathered requirements, created data flow diagrams, and defined the system specifications.</p>
+            <ul class="tags">
+              <li>System analysis</li>
+              <li>ERD</li>
+              <li>Use case diagrams</li>
+              <li>Documentation</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <span class="project-num">02</span>
+            <p class="project-meta">2024 · Academic project, STI College</p>
+            <h3>Library Management System – UI Design</h3>
+            <p class="project-desc">A fully functional UI prototype designed in Figma using UX best practices, then implemented in Visual Studio as a working interface.</p>
+            <ul class="tags">
+              <li>Figma</li>
+              <li>Visual Studio</li>
+              <li>UI/UX</li>
+            </ul>
+          </article>
         </div>
       </div>
+    </section>
+  </main>
+
+  <div class="gallery" id="gallery" hidden>
+    <div class="gallery-box" role="dialog" aria-modal="true" aria-label="Photo gallery">
+      <button class="gallery-close" id="galleryClose" aria-label="Close gallery">×</button>
+      <h3>My photos</h3>
+      <div class="gallery-grid">
+        <img src="about1.jpg" alt="Photo 1">
+        <img src="about2.jpg" alt="Photo 2">
+        <img src="about3.jpg" alt="Photo 3">
+        <img src="about4.png" alt="Photo 4">
+      </div>
     </div>
+  </div>
 
-    <script>
-      const folder = document.querySelector(".folder");
-      const gallery = document.getElementById("gallery");
-      const closeBtn = document.getElementById("galleryClose");
+  <script>
+    (function () {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function openGallery() {
-        gallery.hidden = false;
-        document.body.style.overflow = "hidden";
-        closeBtn.focus();
-      }
-
-      function closeGallery() {
-        gallery.hidden = true;
-        document.body.style.overflow = "";
-        folder.focus();
-      }
-
-      folder.addEventListener("click", openGallery);
-      folder.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openGallery();
-        }
-      });
-      closeBtn.addEventListener("click", closeGallery);
-      gallery.addEventListener("click", (e) => {
-        if (e.target === gallery) closeGallery();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && !gallery.hidden) closeGallery();
-      });
-    </script>
-            <script>
       // ===== Photo gallery popup =====
       const folder = document.querySelector(".folder");
       const gallery = document.getElementById("gallery");
@@ -141,13 +149,11 @@
         document.body.style.overflow = "hidden";
         closeBtn.focus();
       }
-
       function closeGallery() {
         gallery.hidden = true;
         document.body.style.overflow = "";
         folder.focus();
       }
-
       folder.addEventListener("click", openGallery);
       folder.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -164,9 +170,7 @@
       });
 
       // ===== Scroll reveal =====
-      const revealTargets = document.querySelectorAll(
-        ".section h2, .info li, .about-side .folder, .folder-hint"
-      );
+      const revealTargets = document.querySelectorAll(".section h2, .info li, .about-side .folder, .folder-hint");
       revealTargets.forEach((el, i) => {
         el.classList.add("reveal");
         el.style.transitionDelay = (i % 4) * 0.1 + "s";
@@ -212,7 +216,7 @@
       document.querySelectorAll("main section[id]").forEach((s) => sectionObserver.observe(s));
 
       // ===== Parallax hero =====
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!reduce) {
         const heroText = document.querySelector(".hero-text");
         const heroPhoto = document.querySelector(".hero-photo");
         let ticking = false;
@@ -235,61 +239,10 @@
         '<span class="wmask"><span class="winner" style="--i:' + i + '">' + w + "</span></span>"
       ).join(" ");
 
-      // ===== Menu text roll =====
-      navLinks.forEach((a) => {
-        const t = a.textContent.trim();
-        a.innerHTML = '<span class="roll" data-text="' + t + '"><span>' + t + "</span></span>";
-      });
-
-      // ===== About text: words rise in =====
-      const paras = document.querySelectorAll(".about-text p");
-      const wordObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("go");
-            wordObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.2 });
-      paras.forEach((para) => {
-        para.innerHTML = para.textContent.trim().split(/\s+/).map((w, i) =>
-          '<span class="word" style="--i:' + i + '">' + w + "</span>"
-        ).join(" ");
-        wordObserver.observe(para);
-      });
-    </script>
-        <script>
-      // Parallax hero: text drifts and fades, photo moves slower
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const heroText = document.querySelector(".hero-text");
-        const heroPhoto = document.querySelector(".hero-photo");
-        let ticking = false;
-        addEventListener("scroll", () => {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(() => {
-            const y = Math.min(scrollY, 900);
-            heroText.style.transform = "translateY(" + y * 0.25 + "px)";
-            heroText.style.opacity = Math.max(1 - y / 650, 0);
-            heroPhoto.style.translate = "0 " + y * 0.12 + "px";
-            ticking = false;
-          });
-        }, { passive: true });
-      }
-    </script>
-        <script>
-      (function () {
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        // 1. Headline: split into words that rise from a mask
-        const h1 = document.querySelector(".hero h1");
-        h1.innerHTML = h1.textContent.trim().split(/\s+/).map((w, i) =>
-          '<span class="wmask"><span class="winner" style="--i:' + i + '">' + w + "</span></span>"
-        ).join(" ");
-
-        // 2. Typing line
+      // ===== Typing line (only runs if may <span id="typed"> sa page) =====
+      const typed = document.getElementById("typed");
+      if (typed) {
         const phrases = ["IT support", "system analysis", "database management", "UI/UX design"];
-        const typed = document.getElementById("typed");
         if (reduce) {
           typed.textContent = phrases[0];
         } else {
@@ -305,64 +258,32 @@
           }
           setTimeout(tick, 2600);
         }
+      }
 
-        // 3. Menu text roll
-        document.querySelectorAll("nav a").forEach((a) => {
-          const t = a.textContent.trim();
-          a.innerHTML = '<span class="roll" data-text="' + t + '"><span>' + t + "</span></span>";
+      // ===== Menu text roll =====
+      navLinks.forEach((a) => {
+        const t = a.textContent.trim();
+        a.innerHTML = '<span class="roll" data-text="' + t + '"><span>' + t + "</span></span>";
+      });
+
+      // ===== Reading highlight on About paragraphs =====
+      const groups = [];
+      document.querySelectorAll(".about-text p").forEach((para) => {
+        para.innerHTML = para.textContent.trim().split(/\s+/).map((w) =>
+          '<span class="w">' + w + "</span>"
+        ).join(" ");
+        groups.push({ para, words: para.querySelectorAll(".w") });
+      });
+      function updateWords() {
+        groups.forEach(({ para, words }) => {
+          const r = para.getBoundingClientRect();
+          const progress = Math.min(Math.max((innerHeight * 0.9 - r.top) / (r.height + innerHeight * 0.3), 0), 1);
+          words.forEach((s, i) => s.classList.toggle("lit", i / words.length < progress));
         });
-
-        // 4. Reading highlight on both About paragraphs
-        const paras = document.querySelectorAll(".about-text p");
-        const groups = [];
-        paras.forEach((para) => {
-          para.innerHTML = para.textContent.trim().split(/\s+/).map((w) =>
-            '<span class="w">' + w + "</span>"
-          ).join(" ");
-          groups.push({ para, words: para.querySelectorAll(".w") });
-        });
-        function updateWords() {
-          groups.forEach(({ para, words }) => {
-            const r = para.getBoundingClientRect();
-            const progress = Math.min(Math.max((innerHeight * 0.9 - r.top) / (r.height + innerHeight * 0.3), 0), 1);
-            words.forEach((s, i) => s.classList.toggle("lit", i / words.length < progress));
-          });
-        }
-        addEventListener("scroll", updateWords, { passive: true });
-        updateWords();
-      })();
-    </script>
-          <section class="projects-band" id="projects">
-        <div class="section">
-          <h2>Projects</h2>
-          <p class="section-sub">Things I designed and built during my studies.</p>
-          <div class="project-grid">
-            <article class="project-card">
-              <span class="project-num">01</span>
-              <p class="project-meta">2025–2026 · STI College Capstone</p>
-              <h3>Web-App Insurance Policy Management System with Notification</h3>
-              <p class="project-desc">A web-based system for managing insurance policies with automated notifications. I served as the system analyst: I gathered requirements, created data flow diagrams, and defined the system specifications.</p>
-              <ul class="tags">
-                <li>System analysis</li>
-                <li>ERD</li>
-                <li>Use case diagrams</li>
-                <li>Documentation</li>
-              </ul>
-            </article>
-
-            <article class="project-card">
-              <span class="project-num">02</span>
-              <p class="project-meta">2024 · Academic project, STI College</p>
-              <h3>Library Management System – UI Design</h3>
-              <p class="project-desc">A fully functional UI prototype designed in Figma using UX best practices, then implemented in Visual Studio as a working interface.</p>
-              <ul class="tags">
-                <li>Figma</li>
-                <li>Visual Studio</li>
-                <li>UI/UX</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-  </body>
-  </html>
+      }
+      addEventListener("scroll", updateWords, { passive: true });
+      updateWords();
+    })();
+  </script>
+</body>
+</html>
