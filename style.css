@@ -1155,3 +1155,129 @@ nav a:hover .roll::after { transform: translateY(-100%); }
 .sk-shot:hover img { transform: scale(1.04); }
 /* Certificates: auto-slide (turn off snapping so it can glide smoothly) */
 .certs-band .slider { scroll-snap-type: none; }
+/* ===== Experience ===== */
+.exp-band {
+  position: relative;
+  z-index: 6;
+  margin-top: -56px;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 48px 48px 0 0;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.exp-band h2 { text-shadow: 0 4px 12px rgba(11, 26, 92, 0.3); }
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.exp-when { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
+.exp-role { margin: 0; font-size: 28px; line-height: 1.25; }
+.exp-company { margin: 4px 0 0; font-size: 17px; font-weight: 600; color: #2b4bb5; }
+
+.exp-list { max-width: 56ch; margin: 24px 0 0 20px; padding-left: 1.8em; font-size: 17px; line-height: 1.65; }
+.exp-list li { margin-bottom: 12px; padding-left: 4px; }
+.exp-list li::marker { color: var(--royal); }
+
+/* photo stack */
+.exp-stack {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1 / 1;
+  justify-self: center;
+  margin-right: 6%;          /* room for the tilted back photos */
+  cursor: zoom-in;
+}
+
+.exp-stack:focus-visible { outline-color: var(--blue); outline-offset: 14px; border-radius: 14px; }
+
+.exp-photo {
+  --p: 0;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--blue-deep);
+  border: 6px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(11, 26, 92, 0.3);
+  z-index: calc(10 - var(--p));
+  transform:
+    translate(calc(var(--p) * 14px), calc(var(--p) * -11px))
+    rotate(calc(var(--p) * 3deg))
+    scale(calc(1 - var(--p) * 0.045));
+  transition: transform 0.7s var(--ease), opacity 0.5s ease;
+}
+
+.exp-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.exp-photo.far { opacity: 0; }
+
+.exp-photo.leaving {
+  transform: translate(70%, 6%) rotate(14deg) scale(0.96);
+  opacity: 0;
+  transition-duration: 0.45s;
+}
+
+/* label tile while an image file is missing */
+.exp-photo.missing img { display: none; }
+.exp-photo.missing::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* the stack builds itself once when it scrolls into view */
+.exp-stack:not(.in) .exp-photo { opacity: 0; transform: translateY(40px) scale(0.9); }
+.exp-stack.in .exp-photo { transition-delay: calc(var(--p) * 90ms); }
+.exp-stack.in.run .exp-photo { transition-delay: 0s; }
+
+@media (max-width: 800px) {
+  .exp-grid { grid-template-columns: 1fr; gap: 40px; }
+  .exp-stack { width: min(72%, 320px); margin: 0 auto; }
+}
+/* ===== Experience: entrance & outro ===== */
+.exp-fx .exp-when,
+.exp-fx .exp-role,
+.exp-fx .exp-company,
+.exp-fx .exp-list li {
+  opacity: 0;
+  translate: 0 28px;
+  transition: opacity 0.7s ease, translate 0.8s var(--ease);
+  transition-delay: calc(var(--i) * 0.1s);
+}
+
+.exp-fx .exp-stack {
+  opacity: 0;
+  translate: 80px 0;
+  transition: opacity 0.9s ease, translate 1s var(--ease);
+  transition-delay: 0.35s;
+}
+
+.exp-fx.in .exp-when,
+.exp-fx.in .exp-role,
+.exp-fx.in .exp-company,
+.exp-fx.in .exp-list li,
+.exp-fx.in .exp-stack { opacity: 1; translate: 0 0; }
+
+/* outro: leave quickly, no stagger */
+.exp-fx.out .exp-when,
+.exp-fx.out .exp-role,
+.exp-fx.out .exp-company,
+.exp-fx.out .exp-list li,
+.exp-fx.out .exp-stack {
+  opacity: 0;
+  translate: 0 -30px;
+  transition-delay: 0s;
+  transition-duration: 0.5s;
+}

@@ -29,7 +29,7 @@
     <!-- ===== Hero ===== -->
     <section class="hero">
       <div class="hero-text">
-        <h1>Hi, I’m Bryllce</h1>
+        <h1>Hi, I’m Bryllce </h1>
         <p>IT graduate with hands-on IT support experience and a talent for turning messy data into clear answers. Open to any IT role.</p>
         <div class="buttons">
           <a class="btn primary" href="#projects">See my projects</a>
@@ -270,7 +270,7 @@
                 <span class="sk-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
                 <h3>IT support</h3>
               </div>
-              <p class="sk-note">Hands-on work from my ACDelco internship.</p>
+              <p class="sk-note">Hands-on work from my Thunder Automotive Parts Inc (ACDelco Philippines) internship.</p>
               <ul class="sk-chips"><li>Technical support</li><li>Network cabling</li><li>Printer maintenance</li><li>Troubleshooting</li></ul>
             </div>
             <div class="sk-shot"><img src="Cert_of_Comp.jpg" alt="Network cabling and printer support work"></div>
@@ -311,6 +311,50 @@
             </div>
             <div class="sk-shot"><img src="team.jpg" alt="Working with people in a team setting"></div>
           </article>
+        </div>
+      </div>
+    </section>
+        <!-- ===== Experience ===== -->
+    <section class="exp-band" id="experience">
+      <div class="section">
+        <h2>Experience</h2>
+        <div class="exp-grid">
+          <div class="exp-text">
+            <p class="exp-when">Early 2026 · On-the-Job Training</p>
+            <h3 class="exp-role">IT Support Intern</h3>
+            <p class="exp-company">Thunder Automotive Parts Inc. (ACDelco Philippines)</p>
+            <ul class="exp-list">
+              <!-- Confirm this first bullet matches what you actually did -->
+              <li>Cleaned and standardized a customer address list in Excel.</li>
+              <li>Assisted in software development projects for internal tools and processes</li>
+              <li>Set up and maintained network and ethernet cabling across Metro Manila branches</li>
+              <li>Configured and troubleshot office printers to support daily branch operations</li>
+              <li>Created Adobe Photoshop visual materials for the Marketing Department</li>
+            </ul>
+          </div>
+
+          <div class="exp-stack" id="expStack" role="button" tabindex="0" aria-label="Open internship photos">
+            <figure class="exp-photo" data-label="VBA function in Excel">
+              <img src="OJT_Photos/vba.jpg" alt="VBA function code on screen next to a spreadsheet" loading="lazy">
+            </figure>
+            <figure class="exp-photo" data-label="Excel workstation">
+              <img src="OJT_Photos/desk.png" alt="Workstation with Excel open on a monitor, data covered for privacy" loading="lazy">
+            </figure>
+            <figure class="exp-photo" data-label="ACDelco air filters">
+              <img src="OJT_Photos/box.jpg" alt="Stacks of ACDelco air filter boxes" loading="lazy">
+            </figure>
+            <figure class="exp-photo" data-label="Office printer">
+              <img src="OJT_Photos/ps.jpg" alt="Brother printer control panel at the office" loading="lazy">
+            </figure>
+            <figure class="exp-photo" data-label="BIOS setup screen">
+              <img src="OJT_Photos/think.jpg" alt="BIOS setup screen on a company workstation" loading="lazy">
+            </figure>
+            <figure class="exp-photo" data-label="Printer setup">
+              <img src="OJT_Photos/printer.jpg" alt="Office printer I configured and troubleshot" loading="lazy">
+            <figure class="exp-photo" data-label="Photoshop edit">
+              <img src="OJT_Photos/edit.jpg" alt="Marketing visual I edited in Adobe Photoshop" loading="lazy">
+          </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -791,6 +835,85 @@
           });
         }, { threshold: 0.1 }).observe(skGrid);
       }
+            // ----- Experience: photo stack -----
+      const expStack = $("#expStack");
+      if (expStack) {
+        const expPhotos = $$(".exp-photo", expStack);
+        const expImgs = expPhotos.map((p) => $("img", p));
+        let expOrder = expPhotos.slice();   // expOrder[0] is the front photo
+        let expTimer = null;
+        let expBusy = false;
+        const EXP_EVERY = 3200;             // ms between slides
+
+        expImgs.forEach((im, n) =>
+          im.addEventListener("error", () => expPhotos[n].classList.add("missing"))
+        );
+
+        function expLayout() {
+          expOrder.forEach((p, n) => {
+            p.style.setProperty("--p", n);
+            p.classList.toggle("far", n >= 4);
+            p.classList.remove("leaving");
+          });
+        }
+        function expNext() {
+          if (expBusy) return;
+          expBusy = true;
+          expOrder[0].classList.add("leaving");
+          setTimeout(() => {
+            expOrder.push(expOrder.shift());
+            expLayout();
+            expBusy = false;
+          }, reduce ? 0 : 420);
+        }
+        const expStart = () => { if (!reduce && !expTimer) expTimer = setInterval(expNext, EXP_EVERY); };
+        const expStop = () => { clearInterval(expTimer); expTimer = null; };
+
+        expLayout();
+
+        new IntersectionObserver((entries, obs) => {
+          if (!entries[0].isIntersecting) return;
+          expStack.classList.add("in");
+          setTimeout(() => { expStack.classList.add("run"); expStart(); }, 1400);
+          obs.disconnect();
+        }, { threshold: 0.4 }).observe(expStack);
+
+        expStack.addEventListener("mouseenter", expStop);
+        expStack.addEventListener("mouseleave", expStart);
+
+        // click or Enter opens the photos in your existing big viewer
+        function expOpen() {
+          expStop();
+          openLightbox(expImgs[expPhotos.indexOf(expOrder[0])], expImgs, expStack);
+        }
+        expStack.addEventListener("click", expOpen);
+        expStack.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); expOpen(); }
+        });
+      }
+      // ----- Experience: entrance & outro -----
+      if (!reduce) {
+        const expGrid = $(".exp-grid");
+        if (expGrid) {
+          expGrid.classList.add("exp-fx");
+          $(".exp-when", expGrid).style.setProperty("--i", 0);
+          $(".exp-role", expGrid).style.setProperty("--i", 1);
+          $(".exp-company", expGrid).style.setProperty("--i", 2);
+          $$(".exp-list li", expGrid).forEach((li, n) => li.style.setProperty("--i", n + 3));
+
+        new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              expGrid.classList.add("in");
+              expGrid.classList.remove("out");
+            } else {
+              expGrid.classList.remove("in");
+              expGrid.classList.toggle("out", e.boundingClientRect.top < 0);
+            }
+      });
+    }, { threshold: 0.2, rootMargin: "0px 0px -10% 0px" }).observe(expGrid);
+  }
+}
     })();
   </script>
 </body>
