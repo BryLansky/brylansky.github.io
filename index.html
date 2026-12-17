@@ -26,7 +26,6 @@
     </header>
 
     <main>
-      <!-- ===== Hero ===== -->
       <section class="hero">
         <div class="hero-text">
           <h1>Hi, I’m Bryllce </h1>
@@ -39,8 +38,8 @@
             <a href="https://www.facebook.com/share/1AX9WUNUH5/" target="_blank" rel="noopener" aria-label="Facebook">
               <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
-            <!-- TODO: replace # with your Instagram link -->
-            <a href="#" target="_blank" rel="noopener" aria-label="Instagram">
+        
+            <a href="https://www.instagram.com/_black_prim/" target="_blank" rel="noopener" aria-label="Instagram">
               <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg>
             </a>
             <a href="mailto:bryllcebon@gmail.com" aria-label="Email">
@@ -140,8 +139,7 @@
 
                 <article class="project-card">
                   <span class="project-num">03</span>
-                  <!-- TODO: put the real year and project type -->
-                  <p class="project-meta">Year · Academic project, STI College</p>
+                  <p class="project-meta">2026</p>
                   <h3>Finance Manager System – Design</h3>
                   <p class="project-desc">A finance manager system I designed to help users track income, expenses, and budgets in one place. I planned the screens and user flow with clear layouts and easy-to-read summaries, so managing money feels simple.</p>
                   <ul class="tags">
@@ -167,16 +165,16 @@
                 <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
               </button>
               <div class="slider">
-                <!-- TODO: replace this placeholder with a real data project -->
                 <article class="project-card">
                   <span class="project-num">01</span>
                   <p class="project-meta">2026</p>
-                  <h3>Retail Sales</h3>
-                  <p class="project-desc">Replace this with the question you answered, how you cleaned and analyzed the data, and what you found.</p>
+                  <h3>Electronics Store Performance</h3>
+                  <p class="project-desc">Analyzed electronics store sales to discover best-selling products, top-performing categories, and regional sales trends using Excel and SQL.</p>
                   <ul class="tags">
                     <li>Excel</li>
                     <li>SQL</li>
                     <li>Data cleaning</li>
+                    <li>Data Analysis</li>
                   </ul>
                   <div class="project-actions">
                     <button class="link-btn" type="button" data-project="analytics">View project</button>
@@ -187,12 +185,13 @@
             <article class="project-card">
               <span class="project-num">02</span>
               <p class="project-meta">2026</p>
-              <h3>Health Care</h3>
-              <p class="project-desc">What question you answered, how you cleaned and analyzed the data, and what you found.</p>
+              <h3>Hospital Patient Records Analysis</h3>
+              <p class="project-desc">Cleaned and analyzed 200 synthetic hospital admission records using Excel and SQL to identify admission trends, department performance, and patient billing patterns.</p>
               <ul class="tags">
                 <li>Excel</li>
-                <li>Power BI</li>
+                <li>Data Cleaning</li>
                 <li>SQL</li>
+                <li>Data Analysis</li>
               </ul>
               <div class="project-actions">
                 <button class="link-btn" type="button" data-project="analytics2">View project</button>
@@ -645,10 +644,10 @@
         // ----- Project screenshots popup -----
         const projectData = {
           insurance: { title: "Web-App Insurance Policy Management System", folder: "projects/Web_Insu/", images: ["web_ins1.png", "web_ins2.png","web_ins3.png","web_ins4.png","web_ins5.png", "web_insu6.png"] },
-          library:   { title: "Library Management System – UI Design", folder: "projects/Lib_Man/", images: ["Library_Man.png","lib2.png", "lib3.png", "lib4.png"] },
-          finance:   { title: "Finance Manager System – Design", folder: "projects/finance/", images: [] },
-          analytics: { title: "Retail Sales", folder: "folders/Analytics/", images: ["Cleaned_Table.png"] },
-          analytics2:{ title: "Health Care", folder: "folders/Analytics/", images: ["health_care.png"] }
+          library:   { title: "Library Management System – UI Design", folder: "projects/Lib_Man/", images: ["Library_Man.png","lib1.png","lib2.png", "lib3.png", "lib4.png"] },
+          finance:   { title: "Finance Manager System – Design", folder: "projects/Finance_Man/", images: ["f1.png", "f2.png", "f3.png"] },
+          analytics: { title: "Electronics Store Performance Analysis", folder: "folders/Analytics/", images: ["Raw.png","Cleaned_Table.png"] },
+          analytics2:{ title: "Health Care", folder: "folders/Analytics/", images: ["h1.png","h2.png"] }
         };  
 
         const pGallery = $("#projectGallery");
@@ -691,14 +690,15 @@
           analytics: {
             title: "Source files",
             files: [
-              { name: "retail_sales_messy_practice.xlsx", path: "folders/Analytics/retail_sales_messy_practice.xlsx", note: "Cleaned Excel workbook" },
-              { name: "dashboard.pbix", path: "files/analytics/dashboard.pbix", note: "Power BI report (open in Power BI Desktop)" },
-              { name: "queries.sql", path: "files/analytics/queries.sql", note: "SQL queries used for the analysis" },
-            ]
+              { name: "Electronics_Store_Performance_Analysis.xlsx", path: "folders/Analytics/Electronics_Store_Performance_Analysis.xlsx", note: "Cleaned Excel workbook" },
+              { name: "Electronics_Store_Performance_Analysis.sql", path: "folders/Analytics/Electronics_Store_Performance_Analysis.sql", note: "SQL queries used for the analysis" },]
           },
           analytics2: {
             title: "Source files",
-            files: [{ name: "healthcare_excel.xlsx", path: "folders/Analytics/healthcare_excel.xlsx", note: "Health Care data, cleaned in Excel" }] 
+            files: [
+              { name: "Hospital_Patient_Records_Analysis.xlsx", path: "folders/Analytics/Hostpital_Patient_Analysis.xlsx", note: "Health Care data, cleaned in Excel" },
+              { name: "Hospital_Patient_Records_Analysis.sql", path: "folders/Analytics/Hostpital_Patient_Analysis.sql", note: "SQL queries used for the analysis" },
+            ] 
           }
         };
 
